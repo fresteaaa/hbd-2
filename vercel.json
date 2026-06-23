@@ -1,0 +1,9 @@
+{
+  "version": 2,
+  "builds": [
+    { "src": "happy-birthday/**", "use": "@vercel/static" }
+  ],
+  "routes": [
+    { "src": "/(.*)", "dest": "/happy-birthday/$1" }
+  ]
+}
