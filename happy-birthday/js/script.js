@@ -18,8 +18,17 @@ $('#play').click(function () {
     $('.balloon-border').animate({
         top: -500
     }, 8000);
-    var audio = $('.song')[0];
-    audio.play();
+    var video = document.getElementById('birthdayVideo');
+    if (video) {
+        video.currentTime = 0;
+        video.muted = false;
+        video.play().catch(function () {
+            console.warn('Video playback with audio was prevented.');
+        });
+        setTimeout(function () {
+            video.pause();
+        }, 8000);
+    }
 
 });
 var typed = new Typed("#typed", {

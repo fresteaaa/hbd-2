@@ -19,10 +19,21 @@ $(document).ready(function () {
         event.preventDefault();
 
         var audio = $('.song')[0];
-        audio.currentTime = 0;
-        audio.play().catch(function () {
-            // ignore if browser blocks playback without a gesture
-        });
+        if (audio) {
+            audio.currentTime = 0;
+            audio.play().catch(function () {
+                // ignore if browser blocks playback without a gesture
+            });
+        }
+
+        var video = document.getElementById('birthdayVideo');
+        if (video) {
+            video.currentTime = 0;
+            video.muted = true;
+            video.play().catch(function () {
+                // ignore if browser blocks playback without a gesture
+            });
+        }
 
         $('.loader').fadeOut(100);
         $('.balloon-border').show().css({
@@ -33,6 +44,13 @@ $(document).ready(function () {
         $('.balloon-border').animate({
             top: '0%'
         }, 5200, function () {
+            if (audio) {
+                audio.pause();
+                audio.currentTime = 0;
+            }
+            if (video) {
+                video.muted = false;
+            }
             $('.main, #confetti').fadeIn('slow');
         });
     });
